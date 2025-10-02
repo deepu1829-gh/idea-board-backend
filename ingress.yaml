@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: idea-board-backend-ingress
+spec:
+  rules:
+    - host: idea-board-backend.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: idea-board-backend
+                port:
+                  number: 4000

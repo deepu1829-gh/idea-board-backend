@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: idea-board-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: idea-board-backend
+  template:
+    metadata:
+      labels:
+        app: idea-board-backend
+    spec:
+      containers:
+        - name: backend
+          image: idea-board-backend:latest
+          ports:
+            - containerPort: 4000
+          env:
+            - name: DB_USER
+              value: postgres
+            - name: DB_PASSWORD
+              value: postgres
+            - name: DB_HOST
+              value: db
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              value: idea_board
+            - name: PORT
+              value: "4000"
